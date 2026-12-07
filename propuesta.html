@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de sitio web | Taquería Guadalajara</title>
+  <meta name="description" content="Propuesta de sitio web para Taquería Guadalajara en Odessa, TX: diseño, menú, horario inteligente, mapa, SEO local y más.">
+  <meta name="theme-color" content="#b93a28">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #1c1410;
+      --ink-soft: #4d3f36;
+      --ink-mute: #7c6c60;
+      --cream: #fbf6ec;
+      --cream-2: #f4e9d6;
+      --terracotta: #b93a28;
+      --terracotta-dark: #8f2a1c;
+      --mustard: #e3a72f;
+      --green: #2f5d3a;
+      --line: rgba(28, 20, 16, 0.14);
+      --shadow: 0 30px 60px -40px rgba(28, 20, 16, 0.5);
+      --display: "Fraunces", Georgia, serif;
+      --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+      --hand: "Caveat", cursive;
+      --max: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--display);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .wrap {
+      width: min(100% - 40px, var(--max));
+      margin-inline: auto;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand__mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.02rem;
+      line-height: 1.1;
+    }
+
+    .brand span span {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 600;
+    }
+
+    .top__actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      background: none;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--solid {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn--solid:hover { background: var(--terracotta-dark); }
+
+    .btn--line { border-color: var(--line); }
+
+    .btn--line:hover { border-color: var(--ink); }
+
+    /* Hero de la propuesta */
+
+    .hero {
+      padding: 56px 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      margin-top: 14px;
+      font-weight: 900;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .hero p {
+      margin-top: 18px;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      max-width: 52ch;
+    }
+
+    .hero__meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cream-2);
+      color: var(--ink-soft);
+    }
+
+    .chip--gold {
+      background: rgba(227, 167, 47, 0.22);
+      color: #7a5308;
+    }
+
+    /* Mockup del navegador */
+
+    .browser {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .browser:hover { transform: rotate(0); }
+
+    .browser__bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      background: #ede4d4;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .browser__bar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c8b9a5;
+      display: block;
+    }
+
+    .browser__bar span {
+      margin-left: 8px;
+      font-size: 0.62rem;
+      color: var(--ink-mute);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browser__img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+      background: var(--cream-2);
+    }
+
+    .browser__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .browser__cta {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(251, 246, 236, 0.95);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Secciones */
+
+    .section {
+      padding: 46px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section__head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section__num {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+      min-width: 44px;
+    }
+
+    .section h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    }
+
+    .section__intro {
+      color: var(--ink-soft);
+      max-width: 62ch;
+      margin-bottom: 26px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 7px;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    .card__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(185, 58, 40, 0.1);
+      color: var(--terracotta);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card--dark {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .card--dark p { color: rgba(251, 246, 236, 0.72); }
+
+    .card--dark .card__icon {
+      background: rgba(227, 167, 47, 0.18);
+      color: var(--mustard);
+    }
+
+    .big-stat {
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 26px;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .checklist svg {
+      flex: none;
+      margin-top: 4px;
+      color: var(--green);
+    }
+
+    .needlist li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .needlist li:last-child { border-bottom: 0; }
+
+    .needlist b {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .needlist span span {
+      color: var(--ink-mute);
+      font-size: 0.84rem;
+    }
+
+    .needlist .n {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.76rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Plan / pasos */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--mustard);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .step h3 { font-size: 1rem; margin-bottom: 5px; }
+    .step p { font-size: 0.82rem; color: var(--ink-soft); }
+    .step time {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    /* Tabla de planes */
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .plan {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan--featured {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+      position: relative;
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .plan--featured .plan__tag {
+      background: var(--mustard);
+      color: var(--ink);
+    }
+
+    .plan__tag {
+      align-self: flex-start;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cream-2);
+      color: var(--ink-soft);
+    }
+
+    .plan h3 { font-size: 1.25rem; }
+
+    .plan__price {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .plan--featured .plan__price { color: var(--mustard); }
+
+    .plan__price small {
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-mute);
+      display: block;
+      letter-spacing: 0.02em;
+    }
+
+    .plan--featured .plan__price small { color: rgba(251, 246, 236, 0.6); }
+
+    .plan ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .plan li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .plan li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+      flex: none;
+    }
+
+    .plan--featured li::before { color: var(--mustard); }
+
+    .plan__note {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.74rem;
+      color: var(--ink-mute);
+      border-top: 1px solid var(--line);
+    }
+
+    .plan--featured .plan__note {
+      color: rgba(251, 246, 236, 0.55);
+      border-color: rgba(251, 246, 236, 0.15);
+    }
+
+    /* CTA final */
+
+    .cta {
+      background: var(--terracotta);
+      color: var(--cream);
+      border-radius: 22px;
+      padding: clamp(30px, 5vw, 48px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+      margin: 46px 0;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    }
+
+    .cta h2 em { color: var(--mustard); font-style: italic; }
+
+    .cta p {
+      margin-top: 10px;
+      color: rgba(251, 246, 236, 0.82);
+      font-size: 0.94rem;
+      max-width: 46ch;
+    }
+
+    .cta__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .cta__actions .btn {
+      justify-content: center;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .cta__actions .btn--outline {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(251, 246, 236, 0.45);
+    }
+
+    .contact-line {
+      font-size: 0.8rem;
+      color: rgba(251, 246, 236, 0.7);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .note {
+      background: var(--cream-2);
+      border-left: 3px solid var(--mustard);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-top: 24px;
+    }
+
+    .note strong { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+    }
+
+    footer a { text-decoration: underline; }
+
+    .hand {
+      font-family: var(--hand);
+      font-size: 1.35rem;
+      color: var(--terracotta);
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; }
+      .browser { max-width: 440px; }
+      .grid-3, .plans { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .cta { grid-template-columns: 1fr; }
+      .plan--featured { transform: none; }
+    }
+
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .section__head { gap: 10px; }
+      .section__num { min-width: 34px; font-size: 1.3rem; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .top__actions, .cta__actions, footer .btn { display: none; }
+      .browser { transform: none; box-shadow: none; }
+      .section { break-inside: avoid; }
+      .cta { background: #fff; color: #000; border: 1px solid #ccc; }
+      .cta p, .contact-line { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">TG</span>
+        <span>
+          <strong>Taquería Guadalajara</strong>
+          <span>Propuesta de sitio web</span>
+        </span>
+      </div>
+      <div class="top__actions">
+        <a class="btn btn--line" href="index.html">Ver demostración</a>
+        <button class="btn btn--solid" type="button" onclick="window.print()">
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Propuesta · Diciembre 2026</span>
+        <h1>Una casa digital para el <em>sabor de siempre</em></h1>
+        <p>
+          Un sitio web propio para Taquería Guadalajara: menú claro, horario siempre
+          actualizado, ubicación a un toque y la posibilidad de pedir sin depender
+          solo de redes sociales o directorios de terceros.
+        </p>
+        <div class="hero__meta">
+          <span class="chip chip--gold">Diseño a medida</span>
+          <span class="chip">Móvil primero</span>
+          <span class="chip">Listo para Google</span>
+        </div>
+      </div>
+
+      <div class="browser" aria-hidden="true">
+        <div class="browser__bar">
+          <i></i><i></i><i></i>
+          <span>taqueriaguadalajara.com</span>
+        </div>
+        <div class="browser__img">
+          <img src="img/preview.jpg" alt="Vista previa del sitio de Taquería Guadalajara">
+          <span class="browser__cta">Vista previa del sitio →</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 -->
+    <section class="section">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2>El punto de partida</h2>
+      </div>
+      <p class="section__intro">
+        Hoy la información del restaurante vive dispersa: Google, Yelp, DoorDash,
+        Facebook e Instagram. Cada plataforma muestra horarios y precios distintos.
+        Un sitio propio centraliza todo y se vuelve la fuente oficial.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <div class="big-stat">Google</div>
+          <p>es hoy la primera parada de un cliente nuevo antes de probar un restaurante.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="big-stat">24/7</div>
+          <p>Un sitio web responde dudas de horario, menú y ubicación a cualquier hora.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+          </div>
+          <div class="big-stat">+1,100</div>
+          <p>reseñas que hoy no se están aprovechando en un espacio propio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section">
+      <div class="section__head">
+        <span class="section__num">02</span>
+        <h2>Qué incluye el sitio</h2>
+      </div>
+      <p class="section__intro">
+        Todo lo necesario para que un cliente encuentre, confíe y pida. Sin complicaciones
+        para el personal del restaurante.
+      </p>
+
+      <div class="grid-2">
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h3>Diseño a medida y adaptable</h3>
+          <p>Se ve bien en celular, tablet y computadora. Colores, tipografía y fotos alineados a la identidad del restaurante.</p>
+        </div>
+
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          </div>
+          <h3>Menú completo con filtros</h3>
+          <p>Tacos, burritos, tortas, gorditas, nachos, mariscos y más, con precios y platillos destacados. Fácil de actualizar.</p>
+        </div>
+
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Horario inteligente</h3>
+          <p>Muestra “Abierto ahora” o “Cerrado” automáticamente, con el próximo horario de apertura. Incluye el martes cerrado.</p>
+        </div>
+
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Mapa y “cómo llegar”</h3>
+          <p>Integración con Google Maps, botón de llamada directa y accesos a DoorDash desde cualquier sección.</p>
+        </div>
+
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 9l7.5.6-5.7 4.9 1.7 7.3L12 18l-6.5 3.8 1.7-7.3L1.5 9.6 9 9Z"/></svg>
+          </div>
+          <h3>Reseñas y confianza</h3>
+          <p>Las mejores reseñas de Google y Yelp, calificaciones y fotos reales del local y la comida.</p>
+        </div>
+
+        <div class="card card--dark">
+          <div class="card__icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <h3>SEO local</h3>
+          <p>Estructura pensada para aparecer en búsquedas como “taqueria en Odessa” o “tacos cerca de mí”.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Extra opcional:</strong> versión en inglés, galería de fotos, aviso de promociones,
+        botón de WhatsApp y integración de pedidos en línea.
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <h2>Lo que necesitamos de ustedes</h2>
+      </div>
+      <p class="section__intro">
+        Mientras menos cosas pendientes, más rápido salimos. Esto es lo básico:
+      </p>
+
+      <ul class="needlist">
+        <li>
+          <span class="n">1</span>
+          <span><b>Logo o letrero</b><span>Una foto clara del logo actual; si no hay archivo, lo recreamos.</span></span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span><b>10 a 15 fotos</b><span>Comida, fachada, área de servicio al carro y equipo. Con el celular basta.</span></span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span><b>Menú y precios confirmados</b><span>Revisamos juntos la lista actual para publicar precios correctos.</span></span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span><b>Horario oficial</b><span>Incluyendo el día de descanso y horarios especiales de temporada.</span></span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span><b>Acceso a Google Business Profile</b><span>Para conectar reseñas, fotos y el sitio oficial con el mapa.</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 04 -->
+    <section class="section">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <h2>Plan de trabajo</h2>
+      </div>
+      <p class="section__intro">
+        Un proceso corto, con entregas claras y sin detener la operación del restaurante.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Descubrimiento</h3>
+          <p>Reunión, revisión de menú, fotos y objetivos.</p>
+          <time>Semana 1</time>
+        </div>
+        <div class="step">
+          <h3>Diseño</h3>
+          <p>Propuesta visual y estructura de secciones.</p>
+          <time>Semana 1–2</time>
+        </div>
+        <div class="step">
+          <h3>Desarrollo</h3>
+          <p>Programación, menú, mapa y pruebas en celular.</p>
+          <time>Semana 2–3</time>
+        </div>
+        <div class="step">
+          <h3>Lanzamiento</h3>
+          <p>Ajustes finales, dominio, publicación y capacitación.</p>
+          <time>Semana 3–4</time>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="section">
+      <div class="section__head">
+        <span class="section__num">05</span>
+        <h2>Opciones de alcance</h2>
+      </div>
+      <p class="section__intro">
+        Podemos empezar con lo esencial e ir creciendo. La inversión final se define
+        después de revisar el alcance y las fotos disponibles.
+      </p>
+
+      <div class="plans">
+        <article class="plan">
+          <span class="plan__tag">Para empezar</span>
+          <h3>Esencial</h3>
+          <div class="plan__price">A cotizar<small>Pago único</small></div>
+          <ul>
+            <li>Una página con diseño a medida</li>
+            <li>Menú completo con precios</li>
+            <li>Horario y estado abierto/cerrado</li>
+            <li>Mapa y botón de llamada</li>
+            <li>Enlaces a redes y DoorDash</li>
+            <li>Versión móvil</li>
+          </ul>
+          <p class="plan__note">Ideal para tener presencia oficial cuanto antes.</p>
+        </article>
+
+        <article class="plan plan--featured">
+          <span class="plan__tag">Recomendado</span>
+          <h3>Completo</h3>
+          <div class="plan__price">A cotizar<small>Pago único + hosting anual</small></div>
+          <ul>
+            <li>Todo lo del plan Esencial</li>
+            <li>Sección de reseñas destacadas</li>
+            <li>Galería de fotos</li>
+            <li>SEO local básico</li>
+            <li>Dominio propio (.com)</li>
+            <li>Capacitación para actualizar el menú</li>
+          </ul>
+          <p class="plan__note">La opción más equilibrada para un negocio local.</p>
+        </article>
+
+        <article class="plan">
+          <span class="plan__tag">A futuro</span>
+          <h3>Crecimiento</h3>
+          <div class="plan__price">A cotizar<small>Incluye mantenimiento mensual</small></div>
+          <ul>
+            <li>Todo lo del plan Completo</li>
+            <li>Versión en inglés</li>
+            <li>Pedidos en línea o WhatsApp</li>
+            <li>Promociones y avisos</li>
+            <li>Reporte mensual de visitas</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <p class="plan__note">Para convertir el sitio en una herramienta de ventas.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div>
+        <h2>¿Lo <em>vemos</em> en persona?</h2>
+        <p>
+          Con 15 minutos basta para mostrar la demostración, escuchar sus comentarios
+          y definir los siguientes pasos. Sin compromiso.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn" href="index.html">Abrir la demostración</a>
+        <button class="btn btn--outline" type="button" onclick="window.print()">Guardar como PDF</button>
+        <p class="contact-line">Preparado por: [Tu nombre] · [tu correo] · [tu teléfono]</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Nota sobre los datos:</strong> el menú, los precios, el horario y las reseñas
+      de esta demostración se recopilaron de fuentes públicas (Google, Yelp, Restaurantji,
+      MenuTuff y redes sociales del restaurante). Antes de publicar, el restaurante debe
+      confirmar precios y horarios vigentes. Las fotos son de referencia y se reemplazarán
+      por material original.
+    </div>
+
+    <footer>
+      <span>Taquería Guadalajara · 1301 S Crane Ave, Odessa, TX 79763 · (432) 335-8808</span>
+      <span><a href="index.html">Ver el sitio de demostración</a></span>
+    </footer>
+  </div>
+</body>
+</html>
